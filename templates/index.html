@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101315">
+  <title>Field / Camera Studio</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<a class="skip" href="#player">Skip to live camera</a>
+<header class="topbar">
+  <a class="brand" href="/" aria-label="Field Camera Studio home"><span class="brand-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 19V5h12M6 11h9" stroke="currentColor" stroke-width="3"/><circle cx="18" cy="18" r="2" fill="currentColor"/></svg></span> FIELD<span class="brand-sub">CAMERA STUDIO</span></a>
+  <div class="top-right"><span class="network"><i></i> LOCAL CAMERA</span><span class="avatar" aria-label="Raspberry Pi">PI</span></div>
+</header>
+<main>
+  <div class="breadcrumb">WORKSPACE <span>/</span> CAMERA 01</div>
+  <section class="heading"><div><div class="eyebrow">A DIFFERENT PERSPECTIVE</div><h1>Your world. <span>Live.</span></h1><p>One camera. A closer look at everything.</p></div><div class="clock"><span id="clock">--:--:--</span><small id="date">LOCAL TIME</small></div></section>
+  <div class="workspace">
+    <section class="main-column" aria-label="Live camera">
+      <div class="player" id="player" tabindex="0">
+        <img id="feed" alt="Live view from your USB camera" hidden>
+        <div class="empty" id="empty"><span class="empty-icon">◉</span><h2 id="empty-title">Finding your perspective</h2><p id="empty-message">Connecting to the camera on your Pi…</p></div>
+        <div class="player-top"><span class="live-pill" id="live-pill"><i></i><span id="live-label">CONNECTING</span></span><span class="camera-label">CAM 01 <span>•</span> ONN 4K</span></div>
+        <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+        <div class="player-bottom"><div><span class="view-tag">MAIN VIEW</span><p>Pi Camera <span>/ 75° lens</span></p></div><span class="resolution-tag">1080P <span>MJPEG</span></span></div>
+      </div>
+      <div class="controls">
+        <div class="control-left"><button id="pause" class="button-icon" aria-label="Pause stream" title="Pause stream">Ⅱ</button><div class="control-divider"></div><span class="stream-label"><i></i> LIVE FEED</span></div>
+        <div class="control-right"><label class="sr-only" for="quality">Stream quality</label><select id="quality"><option value="full">1080p · 30 fps</option><option value="saver">1080p · Data saver</option></select><button id="fullscreen" class="button-icon" aria-label="Enter fullscreen" title="Fullscreen">⛶</button></div>
+      </div>
+      <div class="under-player"><span id="connection">Connecting to camera</span><span>Video only <span class="dot-separator">·</span> Latest-frame streaming</span></div>
+      <section class="trash-panel" aria-labelledby="trash-title">
+        <div class="trash-heading"><div><span class="eyebrow">LIQUID AI · ON YOUR PI</span><h2 id="trash-title">A second opinion on sorting.</h2><p>Hold one item in view, then analyze a frame.</p></div><button id="trash-analyze" class="primary-button" type="button">Analyze frame ↗</button></div>
+        <p id="trash-status" role="status" aria-live="polite">Snapshot analysis · LFM2.5-VL-450M</p>
+        <div id="trash-result" class="trash-result" hidden>
+          <figure><img id="trash-image" alt="The exact camera frame captured for this analysis"><figcaption id="trash-time">Analyzed snapshot</figcaption></figure>
+          <div class="trash-answer"><span id="trash-label" class="trash-badge">UNSURE</span><h3 id="trash-object"></h3><p id="trash-reason"></p><button id="trash-read" type="button">Read result aloud ↗</button></div>
+        </div>
+        <p class="trash-disclaimer">A sorting suggestion, not a guarantee. Check your local recycling rules. Results describe the captured snapshot, not the changing live feed.</p>
+      </section>
+      <section class="speak-panel" aria-labelledby="speak-title">
+        <div class="speak-heading"><div><span class="eyebrow">TALK THROUGH YOUR PI</span><h2 id="speak-title">Give your camera a voice.</h2><p>Your message plays aloud on the Pi’s USB speaker.</p></div><span class="speaker-mark" aria-hidden="true">↗</span></div>
+        <form id="speak-form">
+          <label for="speak-text" class="sr-only">Message for the Pi speaker</label>
+          <div class="speak-input-row"><input id="speak-text" name="text" type="text" maxlength="300" required autocomplete="off" placeholder="Say something to the room…" aria-describedby="speak-status speak-count"><button id="speak-send" class="primary-button" type="submit">Speak ↗</button></div>
+          <div class="speak-bottom"><span id="speak-status" role="status" aria-live="polite">Press Enter to speak. Messages play one at a time.</span><span id="speak-count">0 / 300</span></div>
+        </form>
+      </section>
+      <section class="captures-section"><div class="section-title"><div><h2>Your captures <span id="capture-count">00</span></h2><p>A moment worth keeping. Saved in this tab until you leave.</p></div><button id="snapshot" class="primary-button"><span>＋</span> Capture frame</button></div><div id="captures" class="captures"><div class="capture-empty"><span>▧</span><div><strong>Catch the little things.</strong><p>Your snapshots appear here. Download the ones you want to keep.</p></div></div></div></section>
+    </section>
+    <aside>
+      <section class="panel session"><div class="panel-kicker">THE SETUP <span>01</span></div><div class="device-art" aria-hidden="true"><div class="camera-body"><div class="lens"><div></div></div><span></span></div><div class="camera-stand"></div></div><h2>Small camera.<br>Big perspective.</h2><p>onn 4K Webcam<br>Powered by Raspberry Pi 5</p><div class="device-specs"><span>1920 × 1080</span><span>75° lens FOV</span></div></section>
+      <section class="panel telemetry"><div class="panel-kicker">STREAM HEALTH <span class="status-dot" id="health-dot"></span></div><dl><div><dt>Capture rate</dt><dd><span id="fps">—</span> <small>fps</small></dd></div><div><dt>Pi temperature</dt><dd id="temperature">—</dd></div><div><dt>Session uptime</dt><dd id="uptime">—</dd></div><div><dt>Watching now</dt><dd><span id="viewers">—</span><small> / 6</small></dd></div></dl><div class="viewer-bars" id="viewer-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><p>Six spots. One shared view.</p></section>
+      <div class="note"><span>↗</span><div><strong>A lighter way to watch</strong><p>On mobile data? Data saver sends fewer frames while keeping the full 1080p image.</p></div></div>
+    </aside>
+  </div>
+  <footer><span><b>FIELD</b> / Built for your Pi.</span><span>Observe something ordinary. Find something interesting.</span></footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/static/app.js"></script>
+<script src="/static/speech.js"></script>
+<script src="/static/trash.js"></script>
+</body>
+</html>
