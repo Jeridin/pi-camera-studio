@@ -103,12 +103,6 @@ The vision model analyzes requested snapshots; it does not draw tracking boxes
 or classify all 30 video frames every second. Sorting suggestions can be wrong
 and depend on local acceptance rules.
 
-An optional `SWAP_TRASH_LABELS=1` launch setting was added as a reversible
-workaround after inverted labels were reported. It is **off by default**, preserves
-UNSURE, and retains the original answer in the API result. It changes output
-labels, not model weights or recognition quality. It is documented as a known
-limitation rather than evidence of improved accuracy.
-
 The dashboard has no application login and listens on the Pi's network
 interfaces. Tailscale access must be controlled in the tailnet; the app itself
 does not enforce a tailnet-only bind. Anyone who can reach the app can view
@@ -124,20 +118,9 @@ python3 -m unittest discover -s tests -v
 
 Tests use simulated frames and model/audio boundaries. They check viewer
 admission and release, malformed frame handling, image/result pairing, model
-response validation, and label-mapping behavior. They do not measure the Pi's
+response validation. They do not measure the Pi's
 real frame rate, Tailscale throughput, model accuracy, or speaker volume.
 See [testing and evidence](docs/testing.md) and the [troubleshooting record](docs/troubleshooting.md).
-
-## Related experience
-
-My earlier [IndividualPR — Emotion Music](https://github.com/Jeridin/IndividualPR)
-project connects webcam classification to an Arduino buzzer. It follows a similar
-input → processing → output pattern, using Teachable Machine, Python, and serial
-messages instead of the local model/web-server setup used here.
-
-The [related projects page](docs/related-projects.md) also explains the connection
-to my Raspberry Pi school-assistant work. Those projects are background context;
-their code and credentials are not part of this repository.
 
 ## Technology and attribution
 
