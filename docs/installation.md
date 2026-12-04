@@ -255,14 +255,3 @@ classification accuracy and latency require the actual model on the Pi.
 References:
 - https://huggingface.co/LiquidAI/LFM2.5-VL-450M-GGUF
 - https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md
-
-
-## Optional reverse-label correction
-
-If known tests confirm TRASH and RECYCLE are consistently inverted, launch the
-dashboard with `SWAP_TRASH_LABELS=1 python3 app.py`. UNSURE is unchanged. This is
-a reversible output mapping, not retraining or evidence of improved accuracy.
-The original label/reason remain in the API result as raw_classification and
-raw_reason; the visible reason identifies the correction rather than presenting
-an explanation for the opposite label. Start normally to disable the mapping.
-Test several known examples of both categories before retaining this workaround.
