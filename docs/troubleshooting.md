@@ -41,13 +41,6 @@ of relying on the default output or a changing numeric card index. The public
 source has the project device's generic USB card identifier as its default and
 supports overriding it through `AUDIO_DEVICE`.
 
-## Trash and recycling labels appeared reversed
-
-A reversible `SWAP_TRASH_LABELS=1` setting was added after inverted outputs were
-reported. It swaps TRASH and RECYCLE only and records the original label/reason.
-It is not a training fix or a measured improvement in classification accuracy.
-Normal startup leaves it disabled. Test known examples before enabling it.
-
 ## After a restart
 
 The programs are not installed as boot services. Start the model server in one
