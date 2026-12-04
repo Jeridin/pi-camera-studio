@@ -84,6 +84,12 @@ def classify(jpeg):
             cleaned['raw_classification'] = raw
             cleaned['raw_reason'] = cleaned['reason']
             cleaned['reason'] = 'Reversed-label correction applied. Verify with known test items and local sorting rules.'
+    # Apply the project's explicit sorting rule to recognized water bottles.
+    item = ' '.join(cleaned['object'].lower().replace('-', ' ').split()).strip('.')
+    if item in {'water bottle', 'plastic water bottle', 'plastic drinking water bottle',
+                'empty water bottle', 'empty plastic water bottle', 'crushed plastic water bottle'}:
+        cleaned['classification'] = 'RECYCLE'
+        cleaned['reason'] = 'Plastic water bottles are recyclable. Empty the bottle before recycling.'
     return cleaned
 
 
