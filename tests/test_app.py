@@ -109,6 +109,26 @@ class FrameParserTests(unittest.TestCase):
 
 
 class ModelBoundaryTests(unittest.TestCase):
+    def test_recognized_water_bottle_uses_project_recycling_rule(self):
+        for item in ('plastic water bottle', 'Water Bottle', 'empty plastic water bottle'):
+            with self.subTest(item=item):
+                response = io.BytesIO(json.dumps({'choices': [{
+                    'finish_reason': 'stop', 'message': {'content': json.dumps({
+                        'object': item, 'classification': 'TRASH',
+                        'reason': 'The bottle is made of plastic and is clearly discarded.'
+                    })}
+                }]}).encode())
+                with patch('trash_detection.urllib.request.urlopen', return_value=response):
+                    result = trash.classify(JPEG)
+                self.assertEqual(result['classification'], 'RECYCLE')
+                self.assertEqual(result['reason'], 'Plastic water bottles are recyclable. Empty the bottle before recycling.')
+
+    def test_other_trash_is_not_changed_by_water_bottle_rule(self):
+        with patch('trash_detection.urllib.request.urlopen', return_value=model_reply('TRASH')):
+            with patch.dict(os.environ, {'SWAP_TRASH_LABELS': '0'}):
+                result = trash.classify(JPEG)
+        self.assertEqual(result['classification'], 'TRASH')
+
     def test_image_payload_and_original_labels_by_default(self):
         with patch.dict(os.environ, {'SWAP_TRASH_LABELS': '0'}):
             with patch('trash_detection.urllib.request.urlopen', return_value=model_reply()) as call:
